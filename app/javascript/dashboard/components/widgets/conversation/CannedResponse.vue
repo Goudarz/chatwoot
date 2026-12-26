@@ -59,8 +59,7 @@ const searchQuery = ref(props.searchKey);
 const searchTerm = computed(() => searchQuery.value.trim());
 const normalizedTerm = computed(() => normalizeForSearch(searchTerm.value));
 
-// An empty term makes `highlightContent`'s regex match at every position, wrapping the
-// whole string in empty spans
+// The text is plain already, so without a term it is not parsed again
 const highlightMatches = text =>
   searchTerm.value
     ? highlightContent(text, searchTerm.value, HIGHLIGHT_CLASS)

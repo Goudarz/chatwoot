@@ -130,6 +130,18 @@ describe('useMessageFormatter', () => {
       );
     });
 
+    // A lone accent is nothing to search for either
+    it.each(['', '\u0301'])('should highlight nothing for "%s"', term => {
+      const result = messageFormatter.highlightContent(
+        'R&D 021 8877 6655 تلفن',
+        term,
+        'highlight'
+      );
+      expect(result.trim()).toBe(
+        'R&amp;D \u2066\u202d021 8877 6655\u202c\u2069 تلفن'
+      );
+    });
+
     it('should escape markup in content and search term', () => {
       const result = messageFormatter.highlightContent(
         'Jane &lt;img src=x&gt; & Co',
